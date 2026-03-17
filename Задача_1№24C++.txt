@@ -1,0 +1,46 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    int n, m;
+    
+    cout << "Количество строк: ";
+    cin >> n;
+    cout << "Количество столбцов: ";
+    cin >> m;
+    
+    double** a = new double*[n];
+    for (int i = 0; i < n; i++) {
+        a[i] = new double[m];
+    }
+    
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            cin >> a[i][j];
+        }
+    }
+    
+    cout << "\nРезультат:\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            if (a[i][j] < 0) {
+                cout << a[i][j] * a[i][j] << " ";
+            }
+            else if (a[i][j] > 0) {
+                cout << sqrt(a[i][j]) << " ";
+            }
+            else {
+                cout << "0 ";
+            }
+        }
+        cout << endl;
+    }
+}
+
+
+ПРИМЕР: 
+2
+3
+4 -9 16
+-25 16 49
